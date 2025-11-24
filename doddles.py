@@ -1,27 +1,21 @@
-import cv2
-import numpy as np
-import pyautogui
-import time
+import tkinter as tk
 
-time.sleep(5)
-img = cv2.imread("sample.jpg")
-if img is None:
-    print("Image not found!")
-    exit()
+try:
+    import customtkinter as ctk
+    _USE_CTK = True
+except ImportError:
+    _USE_CTK = False
 
-gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-h, w = gray.shape
-scale = 300 / max(h, w)
-gray = cv2.resize(gray, (int(w*scale), int(h*scale)))
-edges = cv2.Canny(gray, 100, 200)
-screen_w, screen_h = pyautogui.size()
-start_x = screen_w // 4
-start_y = screen_h // 4
-draw_w, draw_h = gray.shape[1], gray.shape[0]
+from app.ui import InstaDoodlesApp
 
-for y in range(draw_h):
-    for x in range(draw_w):
-        if edges[y, x] != 0:
-            px = start_x + x
-            py = start_y + y
-            pyautogui.click(px, py)
+
+def main() -> None:
+    root = tk.Tk()
+    root.title("InstaDoodles - Alinear y Dibujar")
+    
+    app = InstaDoodlesApp(root)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
